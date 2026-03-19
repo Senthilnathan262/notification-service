@@ -8,6 +8,7 @@ const emailRequestSchema = z.object({
   to: z.email("Invalid email address"),
   subject: z.string().min(1, "Subject is required"),
   message: z.string().min(1, "Message is required"),
+  throwError: z.boolean().optional(),
 });
 
 router.post(

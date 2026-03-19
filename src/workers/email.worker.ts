@@ -9,13 +9,18 @@ export interface EmailJobData {
   to: string;
   subject: string;
   message: string;
+  throwError?: boolean;
 }
 
 export const emailWorker = new Worker<EmailJobData>(
   QUEUE_NAMES.EMAIL,
   async (job: Job<EmailJobData>) => {
-    const { to, subject, message } = job.data;
+    const { to, subject, message, throwError } = job.data;
     logger.info(`🔄 Processing job ${job.id} - sending email to ${to}`);
+
+    if (throwError) {
+      throw new Error("Simulated worker error");
+    }
 
     socketService.emitStatusChange(to, JOB_STATUS.PROCESSING);
 

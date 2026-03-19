@@ -7,6 +7,7 @@ export interface EmailPayload {
   to: string;
   subject: string;
   message: string;
+  throwError?: boolean;
 }
 
 class QueueManagementService {
