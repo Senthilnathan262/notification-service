@@ -1,0 +1,140 @@
+**Task Title:** Real-Time Notification and Email Queue Service
+ 
+**Objective**
+Build a Node.js service that processes background email jobs using Redis queues and delivers real-time notifications to connected clients via WebSockets.
+---
+ 
+## Technical Stack
+ 
+* Node.js (Express or Fastify or loopback)
+* Redis
+* Queue Library: BullMQ or Bull
+* WebSockets: Socket.IO or ws
+* Nodemailer (or similar) for email sending
+ 
+---
+ 
+# Functional Requirements
+ 
+## 1. Email Queue System
+ 
+Implement a background job system using Redis.
+ 
+### Features
+ 
+* Create an API endpoint to queue email jobs.
+* Email jobs must be processed asynchronously.
+* Email sending must not block API response.
+* Retry mechanism for failed jobs.
+ 
+### API
+ 
+**POST /notifications/email**
+ 
+Request Body
+ 
+```
+{
+  "to": "user@example.com",
+  "subject": "Welcome",
+  "message": "Welcome to the platform"
+}
+```
+ 
+### Requirements
+ 
+* Push email job to Redis queue.
+* Worker process consumes jobs from queue.
+* Send email using Nodemailer.
+* Retry failed jobs up to 3 times.
+* Log success and failure.
+ 
+---
+ 
+# 2. WebSocket Notification System
+ 
+Implement real-time notifications when email jobs are processed.
+ 
+### Behavior
+ 
+When email job status changes:
+ 
+Queued
+Processing
+Sent
+Failed
+ 
+A WebSocket event must be emitted to connected clients.
+ 
+### WebSocket Events
+ 
+Event: `notification-status`
+ 
+Payload
+ 
+```
+{
+  "email": "user@example.com",
+  "status": "sent",
+  "timestamp": "ISO_DATE"
+}
+```
+ 
+### Requirements
+ 
+* WebSocket server integrated with Node.js API.
+* Maintain active client connections.
+* Broadcast status updates.
+ 
+---
+ 
+# 3. Queue Monitoring API
+ 
+Provide an API to check queue status.
+ 
+### Endpoint
+ 
+**GET /notifications/queue-status**
+ 
+Response
+ 
+```
+{
+  "waiting": 5,
+  "active": 2,
+  "completed": 10,
+  "failed": 1
+}
+```
+ 
+---
+ 
+# Non-Functional Requirements
+ 
+* Redis connection pooling.
+* Proper error handling.
+* Modular folder structure.
+* Environment variables for config.
+* Logging for queue processing.
+* Code written in TypeScript preferred.
+ 
+ 
+# Deliverables
+ 
+* Working Node.js project
+* Redis queue implementation
+* Worker for email processing
+* WebSocket notification system
+* Queue status API
+* Readme with setup instructions
+ 
+---
+ 
+# Evaluation Criteria
+ 
+* Proper Redis queue usage
+* Correct async job processing
+* WebSocket event handling
+* Error handling and retries
+* Code structure and readability
+* Logging and debugging support

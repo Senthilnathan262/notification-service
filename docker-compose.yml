@@ -1,0 +1,27 @@
+services:
+  notification-service:
+    image: notification-service-image
+    command: 'pnpm run dev'
+    ports:
+      - '3020:3000'
+    networks:
+      - infinity-network
+    env_file:
+      - .env
+    depends_on:
+      redis:
+        condition: service_started
+
+  redis:
+    image: redis:7
+    container_name: notification-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "admin"]
+    ports:
+      - '6379:6379'
+    networks:
+      - infinity-network
+
+networks:
+  infinity-network:
+    external: true
